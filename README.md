@@ -1,5 +1,8 @@
 # Hướng dẫn Xây dựng LangGraph Human-in-the-Loop Workflow
 
+**Họ và tên:** Nguyễn Trần Gia Phụng  
+**MSSV:** 2A202601286
+
 ## 1. Mục tiêu & Đầu ra
 
 Bạn hoàn thành khi xây dựng được một LangGraph workflow đánh giá rủi ro khách hàng rời bỏ (`churn risk`) và xử lý hành động bằng cơ chế Human-in-the-Loop.
@@ -92,9 +95,9 @@ Auto Execute          Interrupt Graph
 - **Python**: `Python 3.10+`
 
 ### Cài đặt thư viện
-Cài các thư viện:
+Cài toàn bộ dependency từ file `requirements.txt`:
 ```bash
-pip install langgraph langchain streamlit pydantic
+pip install -r requirements.txt
 ```
 
 Các thư viện chính:
@@ -102,6 +105,22 @@ Các thư viện chính:
 - `langchain`
 - `streamlit`
 - `pydantic`
+
+### Chạy project
+
+Chạy bộ kiểm thử để thực thi và xác nhận toàn bộ LangGraph workflow:
+
+```bash
+python test_workflow.py
+```
+
+Khởi động giao diện phê duyệt Streamlit:
+
+```bash
+streamlit run app.py
+```
+
+Sau khi Streamlit khởi động, mở địa chỉ được hiển thị trong terminal (mặc định là `http://localhost:8501`).
 
 ### Cấu trúc project gợi ý
 
@@ -612,9 +631,9 @@ Nêu cách tự kiểm tra các thành phần trong hệ thống và tránh các
 - `human_decision`
 
 #### Checklist:
-- [ ] State tồn tại xuyên suốt graph.
-- [ ] State không bị mất khi graph bị interrupt.
-- [ ] `human_decision` có thể được cập nhật từ giao diện Streamlit.
+- [x] State tồn tại xuyên suốt graph.
+- [x] State không bị mất khi graph bị interrupt.
+- [x] `human_decision` có thể được cập nhật từ giao diện Streamlit.
 
 ---
 
@@ -623,11 +642,11 @@ Nêu cách tự kiểm tra các thành phần trong hệ thống và tránh các
 Chạy một customer input bất kỳ.
 
 #### Checklist:
-- [ ] Đảm bảo agent output đủ:
+- [x] Đảm bảo agent output đủ:
   - `proposed_action`
   - `confidence_score`
   - `reasoning`
-- [ ] Đảm bảo: `0.0 <= confidence_score <= 1.0`
+- [x] Đảm bảo: `0.0 <= confidence_score <= 1.0`
 
 ---
 
@@ -671,21 +690,21 @@ graph = builder.compile(
 ```
 
 #### Checklist khi route tới high-risk action:
-- [ ] `execute_high_risk_action` chưa được chạy ngay.
-- [ ] Graph dừng ở trạng thái chờ (pending state).
-- [ ] State vẫn bảo toàn toàn bộ dữ liệu customer.
+- [x] `execute_high_risk_action` chưa được chạy ngay.
+- [x] Graph dừng ở trạng thái chờ (pending state).
+- [x] State vẫn bảo toàn toàn bộ dữ liệu customer.
 
 ---
 
 ### 5.5. Kiểm tra Giao diện Streamlit
 
 Streamlit UI phải hiển thị đầy đủ:
-- [ ] `proposed_action`
-- [ ] `confidence_score`
-- [ ] `reasoning`
-- [ ] Nút `Approve`
-- [ ] Nút `Reject`
-- [ ] Nút `Edit`
+- [x] `proposed_action`
+- [x] `confidence_score`
+- [x] `reasoning`
+- [x] Nút `Approve`
+- [x] Nút `Reject`
+- [x] Nút `Edit`
 
 #### Test Luồng Approve:
 ```text
@@ -730,7 +749,7 @@ Sau mỗi quyết định của con người (human decision), file `audit_log.j
 - `decision`
 
 #### Checklist:
-- [ ] Quyết định `Approve` được ghi log đầy đủ.
-- [ ] Quyết định `Reject` được ghi log đầy đủ.
-- [ ] Quyết định `Edit` được ghi log đầy đủ.
-- [ ] Cơ chế ghi log dạng append, **không ghi đè (overwrite)** lịch sử audit cũ.
+- [x] Quyết định `Approve` được ghi log đầy đủ.
+- [x] Quyết định `Reject` được ghi log đầy đủ.
+- [x] Quyết định `Edit` được ghi log đầy đủ.
+- [x] Cơ chế ghi log dạng append, **không ghi đè (overwrite)** lịch sử audit cũ.
